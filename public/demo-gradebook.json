@@ -1,0 +1,93 @@
+{
+  "traditionalGradebook": {
+    "type": "Traditional",
+    "errorMessage": null,
+    "reportingPeriods": [
+      { "index": "0", "gradePeriod": "Quarter 1", "startDate": "08/12/2026", "endDate": "10/09/2026" },
+      { "index": "1", "gradePeriod": "Quarter 2", "startDate": "10/19/2026", "endDate": "12/18/2026" }
+    ],
+    "reportingPeriod": { "gradePeriod": "Quarter 2", "startDate": "10/19/2026", "endDate": "12/18/2026" },
+    "courses": [
+      {
+        "period": "1", "title": "AP Calculus AB (MA501)", "room": "204", "staff": "Jordan Rivera", "usesRichContent": false,
+        "marks": [
+          {
+            "markName": "Quarter 2", "shortMarkName": "Q2", "calculatedScoreString": "B", "calculatedScoreRaw": "89.2",
+            "gradeCalculationSummary": {
+              "assignmentGradeCalcs": [
+                { "type": "Tests", "weight": "60%", "points": "133.00", "pointsPossible": "150.00", "weightedPct": "53.20%", "calculatedMark": "B" },
+                { "type": "Homework", "weight": "30%", "points": "27.00", "pointsPossible": "30.00", "weightedPct": "27.00%", "calculatedMark": "A" },
+                { "type": "Quizzes", "weight": "10%", "points": "18.00", "pointsPossible": "20.00", "weightedPct": "9.00%", "calculatedMark": "A" },
+                { "type": "TOTAL", "weight": "100%", "points": "178.00", "pointsPossible": "200.00", "weightedPct": "89.20%", "calculatedMark": "B" }
+              ]
+            },
+            "assignments": [
+              { "gradebookID": "1006", "measure": "Unit 3 Test", "type": "Tests", "date": "11/20/2026", "dueDate": "11/20/2026", "score": "Not Graded", "scoreType": "Raw Score", "points": "100.0000 Points Possible", "notes": "" },
+              { "gradebookID": "1005", "measure": "Unit 2 Test", "type": "Tests", "date": "11/06/2026", "dueDate": "11/06/2026", "score": "45 out of 50.0000", "scoreType": "Raw Score", "points": "45.00 / 50.0000", "notes": "" },
+              { "gradebookID": "1004", "measure": "Limits Quiz", "type": "Quizzes", "date": "11/03/2026", "dueDate": "11/03/2026", "score": "18 out of 20.0000", "scoreType": "Raw Score", "points": "18.00 / 20.0000", "notes": "" },
+              { "gradebookID": "1003", "measure": "HW 2.3", "type": "Homework", "date": "10/30/2026", "dueDate": "10/30/2026", "score": "8 out of 10.0000", "scoreType": "Raw Score", "points": "8.00 / 10.0000", "notes": "" },
+              { "gradebookID": "1002", "measure": "HW 2.2", "type": "Homework", "date": "10/28/2026", "dueDate": "10/28/2026", "score": "9 out of 10.0000", "scoreType": "Raw Score", "points": "9.00 / 10.0000", "notes": "" },
+              { "gradebookID": "1001", "measure": "HW 2.1", "type": "Homework", "date": "10/26/2026", "dueDate": "10/26/2026", "score": "10 out of 10.0000", "scoreType": "Raw Score", "points": "10.00 / 10.0000", "notes": "" },
+              { "gradebookID": "1000", "measure": "Unit 1 Test", "type": "Tests", "date": "10/23/2026", "dueDate": "10/23/2026", "score": "88 out of 100.0000", "scoreType": "Raw Score", "points": "88.00 / 100.0000", "notes": "" }
+            ],
+            "assignmentsSinceLastAccess": [],
+            "standardViews": []
+          }
+        ]
+      },
+      {
+        "period": "2", "title": "English 10 (EN210)", "room": "118", "staff": "Sam Okafor", "usesRichContent": false,
+        "marks": [
+          {
+            "markName": "Quarter 2", "shortMarkName": "Q2", "calculatedScoreString": "B", "calculatedScoreRaw": "87.78",
+            "gradeCalculationSummary": {},
+            "assignments": [
+              { "gradebookID": "2003", "measure": "Essay: Rhetoric &amp; Persuasion", "type": "Assignment", "date": "11/05/2026", "dueDate": "11/05/2026", "score": "80 out of 100.0000", "scoreType": "Raw Score", "points": "80.00 / 100.0000", "notes": "" },
+              { "gradebookID": "2002", "measure": "Extra credit: library visit", "type": "Assignment", "date": "11/02/2026", "dueDate": "11/02/2026", "score": "5 out of 0.0000", "scoreType": "Raw Score", "points": "5.00 / 0.0000", "notes": "Extra credit" },
+              { "gradebookID": "2001", "measure": "Vocabulary 4", "type": "Assignment", "date": "10/29/2026", "dueDate": "10/29/2026", "score": "28 out of 30.0000", "scoreType": "Raw Score", "points": "28.00 / 30.0000", "notes": "" },
+              { "gradebookID": "2000", "measure": "Reading journal", "type": "Assignment", "date": "10/22/2026", "dueDate": "10/22/2026", "score": "45 out of 50.0000", "scoreType": "Raw Score", "points": "45.00 / 50.0000", "notes": "" }
+            ],
+            "assignmentsSinceLastAccess": [],
+            "standardViews": []
+          }
+        ]
+      },
+      {
+        "period": "3", "title": "Chemistry (SC330)", "room": "Lab 2", "staff": "Priya Nair", "usesRichContent": false,
+        "marks": [
+          {
+            "markName": "Quarter 2", "shortMarkName": "Q2", "calculatedScoreString": "A", "calculatedScoreRaw": "95",
+            "gradeCalculationSummary": {
+              "assignmentGradeCalcs": [
+                { "type": "Labs", "weight": "40%", "points": "57.00", "pointsPossible": "60.00", "weightedPct": "38.00%", "calculatedMark": "A" },
+                { "type": "Exams", "weight": "60%", "points": "0.00", "pointsPossible": "0.00", "weightedPct": "0.00%", "calculatedMark": "" },
+                { "type": "TOTAL", "weight": "100%", "points": "57.00", "pointsPossible": "60.00", "weightedPct": "95.00%", "calculatedMark": "A" }
+              ]
+            },
+            "assignments": [
+              { "gradebookID": "3003", "measure": "Midterm Exam", "type": "Exams", "date": "11/24/2026", "dueDate": "11/24/2026", "score": "Not Due", "scoreType": "Raw Score", "points": "80.0000 Points Possible", "notes": "" },
+              { "gradebookID": "3002", "measure": "Safety pre-quiz", "type": "Labs", "date": "11/04/2026", "dueDate": "11/04/2026", "score": "3 out of 10.0000", "scoreType": "Raw Score", "points": "3.00 / 10.0000", "notes": "(Not For Grading)" },
+              { "gradebookID": "3001", "measure": "<b>Lab</b> 2: Acids &amp; Bases <img src=x onerror=alert(1)>", "type": "Labs", "date": "11/02/2026", "dueDate": "11/02/2026", "score": "19 out of 20.0000", "scoreType": "Raw Score", "points": "19.00 / 20.0000", "notes": "" },
+              { "gradebookID": "3000", "measure": "Lab 1: Density", "type": "Labs", "date": "10/26/2026", "dueDate": "10/26/2026", "score": "38 out of 40.0000", "scoreType": "Raw Score", "points": "38.00 / 40.0000", "notes": "" }
+            ],
+            "assignmentsSinceLastAccess": [],
+            "standardViews": []
+          }
+        ]
+      },
+      {
+        "period": "4", "title": "Physical Education (PE100)", "room": "Gym", "staff": "Alex Moreno", "usesRichContent": false,
+        "marks": [
+          {
+            "markName": "Quarter 2", "shortMarkName": "Q2", "calculatedScoreString": "N/A", "calculatedScoreRaw": "0",
+            "gradeCalculationSummary": {},
+            "assignments": [],
+            "assignmentsSinceLastAccess": [],
+            "standardViews": []
+          }
+        ]
+      }
+    ]
+  },
+  "standardsGradebook": null
+}

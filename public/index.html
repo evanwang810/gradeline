@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="app-token" content="__APP_TOKEN__">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="description" content="Gradeline: a fast, private StudentVUE grade viewer with what-if scores.">
+<title>Gradeline</title>
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="gl-tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a6b"/><stop offset=".55" stop-color="#ff4a36"/><stop offset="1" stop-color="#e0301d"/></linearGradient><radialGradient id="gl-sheen" cx=".3" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="gl-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs></svg>
+<div id="wall" aria-hidden="true"></div>
+<div id="app" class="shell" hidden>
+  <aside id="side" class="side" aria-label="Navigation">
+    <a class="brand" href="#/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="url(#gl-tile)"/><rect width="64" height="64" rx="16" fill="url(#gl-sheen)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="url(#gl-rim)" stroke-width="1.5"/><g class="mark-shade" stroke="rgba(120,18,6,.28)" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.4)"><path d="M44.67 29.88A15 15 0 1 1 33.12 18.33"/><path d="M22.5 37L29 30.5L34 34.5L48 18.5"/></g><g class="mark-g" stroke="#fff" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M44.67 29.88A15 15 0 1 1 33.12 18.33"/><path d="M22.5 37L29 30.5L34 34.5L48 18.5"/></g></svg>Gradeline</a>
+    <nav class="nav">
+      <a id="nav-home" class="nav-item" href="#/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Overview</a>
+      <a id="nav-settings" class="nav-item" href="#/settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>Settings</a>
+    </nav>
+    <div class="side-label label">Classes</div>
+    <nav id="side-classes" class="side-classes" aria-label="Classes"></nav>
+    <div class="side-foot">
+      <div class="me-wrap">
+        <div id="me-menu" class="me-menu" role="menu" aria-label="Account" hidden>
+          <p id="me-where" class="me-where"></p>
+          <button id="me-signout" class="menu-item danger" type="button" role="menuitem">Sign out</button>
+        </div>
+        <button id="me" class="me" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="me-menu">
+          <span id="me-avatar" class="avatar" aria-hidden="true"></span>
+          <span class="me-text"><b id="me-name"></b><small id="me-sub"></small></span>
+          <svg class="ico me-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9.5 4-4 4 4M8 14.5l4 4 4-4"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim" hidden></div>
+  <div class="main">
+    <header class="topbar" data-glass="14">
+      <button id="nav-open" class="icon-btn tb-menu" type="button" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="brand tb-brand" href="#/" aria-label="Gradeline"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="url(#gl-tile)"/><rect width="64" height="64" rx="16" fill="url(#gl-sheen)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="url(#gl-rim)" stroke-width="1.5"/><g class="mark-shade" stroke="rgba(120,18,6,.28)" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.4)"><path d="M44.67 29.88A15 15 0 1 1 33.12 18.33"/><path d="M22.5 37L29 30.5L34 34.5L48 18.5"/></g><g class="mark-g" stroke="#fff" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M44.67 29.88A15 15 0 1 1 33.12 18.33"/><path d="M22.5 37L29 30.5L34 34.5L48 18.5"/></g></svg></a>
+      <div id="crumb" class="crumb"></div>
+      <div class="tb-end">
+        <button id="hide-btn" class="icon-btn tb-hide" type="button" aria-label="Hide grades" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4.5 4.5l15 15"/></svg></button>
+        <button id="sync" class="sync" type="button">
+          <span class="sync-icon" aria-hidden="true"></span>
+          <span class="sync-text"><small id="sync-text"></small></span>
+        </button>
+        <button id="jump" class="jump" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button id="jump-m" class="icon-btn tb-search" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+      </div>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <main id="view"></main>
+  </div>
+  <nav class="tabbar" aria-label="Main" data-glass="16">
+    <a id="tab-home" class="tab" href="#/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>Overview</span></a>
+    <button id="tab-classes" class="tab" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17" r=".6"/></svg><span>Classes</span></button>
+    <button id="tab-search" class="tab" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Search</span></button>
+    <a id="tab-settings" class="tab" href="#/settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Settings</span></a>
+  </nav>
+</div>
+
+<section id="signin" class="landing" hidden>
+  <div class="ld-bg" aria-hidden="true">
+    <svg class="ld-ghost" viewBox="0 0 64 64" focusable="false">
+      <defs>
+        <linearGradient id="gh-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".1"/><stop offset=".55" stop-color="currentColor" stop-opacity=".02"/><stop offset="1" stop-color="currentColor" stop-opacity=".05"/></linearGradient>
+        <linearGradient id="gh-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".5"/><stop offset=".4" stop-color="currentColor" stop-opacity=".05"/><stop offset="1" stop-color="currentColor" stop-opacity=".22"/></linearGradient>
+      </defs>
+      <rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="url(#gh-fill)" stroke="url(#gh-rim)" stroke-width=".35"/>
+      <g class="gh-glyph"><path d="M44.67 29.88A15 15 0 1 1 33.12 18.33"/><path d="M22.5 37L29 30.5L34 34.5L48 18.5"/></g>
+      <g class="gh-shine" transform="translate(-.5 -.6)"><path d="M44.67 29.88A15 15 0 1 1 33.12 18.33"/><path d="M22.5 37L29 30.5L34 34.5L48 18.5"/></g>
+    </svg>
+  </div>
+  <header class="land-top" data-glass="16">
+    <span class="brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="url(#gl-tile)"/><rect width="64" height="64" rx="16" fill="url(#gl-sheen)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="url(#gl-rim)" stroke-width="1.5"/><g class="mark-shade" stroke="rgba(120,18,6,.28)" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.4)"><path d="M44.67 29.88A15 15 0 1 1 33.12 18.33"/><path d="M22.5 37L29 30.5L34 34.5L48 18.5"/></g><g class="mark-g" stroke="#fff" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M44.67 29.88A15 15 0 1 1 33.12 18.33"/><path d="M22.5 37L29 30.5L34 34.5L48 18.5"/></g></svg>Gradeline</span>
+    <nav class="land-nav" aria-label="On this page">
+      <button type="button" data-jump="ld-try">Calculators</button>
+      <button type="button" data-jump="ld-features">Features</button>
+      <button type="button" data-jump="ld-speed">Speed</button>
+      <button type="button" data-jump="ld-privacy">Privacy</button>
+      <button type="button" data-jump="ld-faq">Questions</button>
+      <button type="button" class="btn primary small" data-jump="signin-form">Sign in</button>
+    </nav>
+  </header>
+
+  <div class="ld-hero">
+    <div class="ld-copy">
+      <p class="ld-kicker"><span class="ld-dot" aria-hidden="true"></span>For StudentVUE<span class="ld-sep" aria-hidden="true">/</span>Free<span class="ld-sep" aria-hidden="true">/</span><span data-hosted="Private by default">Runs on your computer</span></p>
+      <h1 class="ld-title">See your grade <span class="hl">before</span> it happens.</h1>
+      <p class="ld-lede">Gradeline is a faster, cleaner way to read StudentVUE. Try a score before it's posted, find the exact score you need for an A, and keep a dated record of every grade change.</p>
+      <dl class="ld-specs">
+        <div><dt>92 ± 5</dt><dd>Score a test as a range</dd></div>
+        <div><dt>“I need a 92”</dt><dd>The exact score for your goal</dd></div>
+        <div><dt>Every change</dt><dd>Dated and kept on your device</dd></div>
+        <div><dt>0 trackers</dt><dd>No ads, nothing from other sites</dd></div>
+      </dl>
+    </div>
+    <form id="signin-form" class="land-form" autocomplete="on" novalidate>
+      <div class="form-head"><b>Sign in</b><span>with your StudentVUE account</span></div>
+      <div class="field">
+        <label for="district">District</label>
+        <div class="combo">
+          <input id="district" class="fld" name="district" type="text" placeholder="Town or ZIP code" autocomplete="off" spellcheck="false" autocapitalize="off"
+            role="combobox" aria-expanded="false" aria-controls="district-list" aria-autocomplete="list" aria-describedby="district-hint">
+          <span id="district-spin" class="spin combo-spin" aria-hidden="true" hidden></span>
+          <div id="district-list" class="combo-list" role="listbox" aria-label="Districts" hidden></div>
+        </div>
+        <small id="district-hint" class="hint">Type your town or ZIP code to find your district.</small>
+      </div>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" class="fld" name="username" type="text" autocomplete="username" spellcheck="false" autocapitalize="off">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw">
+          <input id="password" class="fld" name="password" type="password" autocomplete="current-password">
+          <button id="pw-toggle" class="pw-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+        <small id="caps" class="hint warn" hidden>Caps Lock is on.</small>
+      </div>
+      <label id="remember-row" class="check"><input id="remember" type="checkbox" checked><span class="box" aria-hidden="true"></span>
+        <span><b>Stay signed in</b><small id="remember-note">Saved on this computer, locked to your Windows account.</small></span>
+      </label>
+      <button id="signin-btn" type="submit" class="btn primary wide tall"><span class="spin" aria-hidden="true"></span><span id="signin-label">Sign in</span></button>
+      <p id="signin-error" class="error" role="alert"></p>
+      <p id="signin-note" class="note" role="status"></p>
+      <button id="demo-btn" type="button" class="link-btn">or look around with sample grades</button>
+      <p class="form-foot" data-hosted-only hidden>Gradeline's server keeps nothing unless you ask it to. After you sign in, you can choose to have it check for you while Gradeline is closed, or to sync your history between your devices.</p>
+      <p class="form-foot">Uses your StudentVUE username and password. Schools that sign in only through Google, Microsoft or ClassLink can't use it.</p>
+    </form>
+  </div>
+
+  <section class="ld-shot" data-reveal aria-label="Gradeline in use">
+    <figure class="vframe vf-hero">
+      <div class="vf-bar" aria-hidden="true"><i></i><i></i><i></i><span>Gradeline</span></div>
+      <div class="vf-media">
+        <video class="ld-video" muted loop playsinline preload="none" poster="/media/overview.jpg" aria-label="Gradeline's overview with sample grades, then opening a class and its grade chart"><source src="/media/overview.mp4" type="video/mp4"></video>
+      </div>
+    </figure>
+    <p class="preview-cap">Recorded from the real app, with sample grades.</p>
+  </section>
+
+  <section class="ld-sec" id="ld-try">
+    <div class="ld-head" data-reveal>
+      <p class="ld-num">01</p>
+      <div>
+        <h2>What if, and <span class="hl">what you need.</span></h2>
+        <p>Turn on Hypothetical mode in any class and change anything: a score that isn't posted yet, an assignment that might get dropped, one that hasn't been assigned. Or start from the goal, and let Gradeline work out the score that gets you there.</p>
+      </div>
+    </div>
+    <div class="ld-split" data-reveal>
+      <figure class="vframe">
+        <div class="vf-bar" aria-hidden="true"><i></i><i></i><i></i><span>AP Calculus AB · Gradeline</span></div>
+        <div class="vf-media">
+          <video class="ld-video" muted loop playsinline preload="none" poster="/media/whatif.jpg" aria-label="Hypothetical mode: typing 94 for an ungraded test, then 94 plus or minus 5, the class grade changing, and the score needed for an A"><source src="/media/whatif.mp4" type="video/mp4"></video>
+        </div>
+      </figure>
+      <ul class="ld-points">
+        <li><b>Type a score, see the grade.</b><span>The big number turns blue and moves as you type, with exactly how much each assignment is worth.</span></li>
+        <li><b>Ranges, not guesses.</b><span>92 ± 5 shows where your grade will likely land, with your odds of each letter.</span></li>
+        <li><b>Work backward from a goal.</b><span>Pick an A. Gradeline tells you the exact score you need on the next test, or on a final worth 20%.</span></li>
+        <li><b>Nothing changes for real.</b><span>What-ifs stay on your screen. Your real grades are always one click away.</span></li>
+      </ul>
+    </div>
+    <p class="ld-try-label" data-reveal>Or try the math right here:</p>
+    <div class="wi" data-reveal>
+      <div class="wi-left">
+        <div class="wi-class"><span class="wi-title"><i class="k0"></i>AP Calculus AB</span><span class="wi-chip">Sample class</span></div>
+        <div class="wi-weights">
+          <div class="wi-wbar" aria-hidden="true"><i class="k0"></i><i class="k1"></i><i class="k2"></i></div>
+          <div class="wi-wlegend"><span><i class="k0"></i>Tests 60%</span><span><i class="k1"></i>Homework 30%</span><span><i class="k2"></i>Quizzes 10%</span></div>
+        </div>
+        <div class="wi-now"><span>Grade now</span><b id="wi-now">89.3%</b><span class="wi-letter L-B">B</span></div>
+        <div class="wi-control">
+          <div class="wi-label"><label for="wi-score">Next: Unit 4 Test</label><span class="wi-score"><output id="wi-score-out" for="wi-score">92</output><small>/100</small><em id="wi-pm-out"></em></span></div>
+          <input id="wi-score" class="wi-range" type="range" min="50" max="100" step="1" value="92">
+          <div class="wi-pm" role="group" aria-label="How sure are you of that score?">
+            <span>How sure?</span>
+            <button type="button" data-pm="0" aria-pressed="true">Exact</button>
+            <button type="button" data-pm="3" aria-pressed="false">± 3</button>
+            <button type="button" data-pm="5" aria-pressed="false">± 5</button>
+            <button type="button" data-pm="10" aria-pressed="false">± 10</button>
+          </div>
+        </div>
+      </div>
+      <div id="wi-result" class="wi-right L-B">
+        <span class="wi-cap">Class grade after that test</span>
+        <div class="wi-big"><span id="wi-grade">89.9%</span><span id="wi-letter" class="wi-letter L-B">B</span></div>
+        <p id="wi-sub" class="wi-sub">Up 0.6 from now.</p>
+        <div id="wi-gauge" class="wi-gauge" aria-hidden="true">
+          <div class="wi-zones"><span class="z-C">C</span><span class="z-B">B</span><span class="z-A">A</span></div>
+          <i class="wi-band"></i><i class="wi-was"></i><i class="wi-mark"></i>
+          <div class="wi-ticks"><span>75</span><span>80</span><span>85</span><span>90</span><span>95</span></div>
+        </div>
+        <p id="wi-need" class="wi-need" aria-live="polite"></p>
+        <p class="wi-foot">Sample numbers. Inside Gradeline this works on every class and every assignment, real or made up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-sec" id="ld-features">
+    <div class="ld-head" data-reveal>
+      <p class="ld-num">02</p>
+      <div>
+        <h2>Everything StudentVUE <span class="hl">doesn't</span> tell you.</h2>
+        <p>The same grades, read properly: what changed, what it did to your grade, and where it's heading.</p>
+      </div>
+    </div>
+    <div class="bento">
+      <article class="bx bx-wide bx-search" data-reveal>
+        <div class="bx-text">
+          <p class="bx-kick">Search</p>
+          <h3>Find anything in a keystroke.</h3>
+          <p>Press / and start typing. Any class, any assignment, in any order. Enter takes you straight to it.</p>
+        </div>
+        <figure class="vframe vf-small">
+          <div class="vf-media">
+            <video class="ld-video" muted loop playsinline preload="none" poster="/media/search.jpg" aria-label="Pressing slash, typing unit 3, and opening the Unit 3 Test"><source src="/media/search.mp4" type="video/mp4"></video>
+          </div>
+        </figure>
+      </article>
+      <article class="bx bx-phone" data-reveal>
+        <div class="bx-text">
+          <p class="bx-kick">Phone</p>
+          <h3 data-hosted="Lives on your phone.">Made for small screens, too.</h3>
+          <p data-hosted="Add it to your Home Screen and it opens like an app, full screen, with notifications if you want them.">Every screen works on a phone. On the website version, it installs like an app.</p>
+        </div>
+        <figure class="phone">
+          <div class="phone-screen">
+            <video class="ld-video" muted loop playsinline preload="none" poster="/media/mobile.jpg" aria-label="Gradeline on a phone: scrolling the overview and opening a class"><source src="/media/mobile.mp4" type="video/mp4"></video>
+          </div>
+        </figure>
+      </article>
+      <article class="bx bx-wide bx-records" data-reveal>
+        <div class="bx-text">
+          <p class="bx-kick">Records</p>
+          <h3>Every change, on the record.</h3>
+          <p>When a grade is posted, changed or quietly taken down, Gradeline writes down when. It's drawn as steps on your chart. Click one to see every grade as it stood then.</p>
+        </div>
+        <div class="st-wrap" aria-hidden="true">
+          <div class="st-pop"><b>Nov 12, 3:15 PM</b><span>90.24% · Unit 3 Test posted <b>93/100</b></span></div>
+          <svg class="st-chart" viewBox="0 0 300 110">
+            <path class="st-grid" d="M0 30H300M0 60H300M0 90H300"/>
+            <path class="st-line" d="M6 92H80V70H160V78H230V52H296"/>
+            <rect class="st-dot" x="75.5" y="65.5" width="9" height="9" rx="2.5"/>
+            <rect class="st-dot" x="155.5" y="73.5" width="9" height="9" rx="2.5"/>
+            <rect class="st-dot on" x="225.5" y="47.5" width="9" height="9" rx="2.5"/>
+          </svg>
+        </div>
+      </article>
+      <article class="bx bx-mini" data-reveal data-hosted-only>
+        <div class="mini-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></div>
+        <h3>Know the moment it's posted.</h3>
+        <p>Turn on “Check for me” and Gradeline checks every 15 minutes, even with every tab closed, and notifies you.</p>
+      </article>
+      <article class="bx bx-mini" data-reveal>
+        <div class="mini-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+        <h3>Your GPA, your rules.</h3>
+        <p>Weighted or not. Mark Honors and AP classes and set your school's bonus.</p>
+      </article>
+      <article class="bx bx-mini" data-reveal>
+        <div class="mini-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></div>
+        <h3>Take it with you.</h3>
+        <p>Download your history and settings as one file, and bring them back anywhere.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ld-sec" id="ld-speed">
+    <div class="ld-head" data-reveal>
+      <p class="ld-num">03</p>
+      <div>
+        <h2>Built to be <span class="hl">fast.</span></h2>
+        <p>Gradeline is tuned for speed before anything else. And when you want nothing but the numbers, the Performance style clears away the rest.</p>
+      </div>
+    </div>
+    <div class="sp" data-reveal>
+      <ul class="ld-points">
+        <li><b>Your grades are there when it opens.</b><span>The last ones show at once, while Gradeline checks your district for anything new.</span></li>
+        <li><b>Nothing from anywhere else.</b><span>No fonts, trackers or scripts from other websites to wait on.</span></li>
+        <li><b>Quicker every visit.</b><span data-hosted="Your browser keeps the app's files after the first visit, so only your grades have to travel.">It runs on your own computer, so nothing has far to travel.</span></li>
+        <li><b>Performance style.</b><span>One switch in Settings turns off every effect and animation. Nothing left but your grades.</span></li>
+      </ul>
+      <div class="sp-win" aria-hidden="true">
+        <div class="sp-chrome"><i></i><i></i><i></i><span>gradeline</span></div>
+        <div class="sp-loadbar"><i></i></div>
+        <div class="sp-body">
+          <div class="sp-kpis sp-in s1"><div><small>Average</small><b>90.7%</b></div><div><small>GPA</small><b>3.50</b></div><div><small>New grades</small><b>2</b></div></div>
+          <div class="sp-row sp-in s2"><span>AP Calculus AB</span><span>89.2%</span><b class="b">B</b></div>
+          <div class="sp-row sp-in s3"><span>English 10</span><span>87.8%</span><b class="b">B</b></div>
+          <div class="sp-row sp-in s4"><span>Chemistry</span><span>95.0%</span><b class="a">A</b></div>
+          <div class="sp-row sp-in s5"><span>World History</span><span>91.4%</span><b class="a">A</b></div>
+        </div>
+        <div class="sp-stamp sp-in s6"><i></i><span id="sp-ms">Ready</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-sec" id="ld-privacy">
+    <div class="ld-head" data-reveal>
+      <p class="ld-num">04</p>
+      <div>
+        <h2>Private <span class="hl">by default.</span></h2>
+        <p data-hosted="Unless you turn on “Check for me” or sync, Gradeline's server keeps nothing. Your login rides along in your own browser, sealed, and your grade history stays on your device unless you choose to sync it.">Gradeline runs on this computer and talks to your district and nothing else. Your login is locked to your Windows account, and your history stays on this computer.</p>
+      </div>
+    </div>
+    <div class="pv" data-reveal>
+      <div class="pv-map">
+        <div class="pv-flow">
+          <div class="pv-node">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/><path d="M6.5 6.8h.01M9 6.8h.01"/></svg>
+            <b>Your browser</b><small>Keeps your grade history</small>
+          </div>
+          <div class="pv-wire" aria-hidden="true"><i></i></div>
+          <div class="pv-node pv-mid">
+            <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="url(#gl-tile)"/><rect width="64" height="64" rx="16" fill="url(#gl-sheen)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="url(#gl-rim)" stroke-width="1.5"/><g class="mark-shade" stroke="rgba(120,18,6,.28)" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.4)"><path d="M44.67 29.88A15 15 0 1 1 33.12 18.33"/><path d="M22.5 37L29 30.5L34 34.5L48 18.5"/></g><g class="mark-g" stroke="#fff" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M44.67 29.88A15 15 0 1 1 33.12 18.33"/><path d="M22.5 37L29 30.5L34 34.5L48 18.5"/></g></svg>
+            <b data-hosted="Gradeline's server">Gradeline</b><small data-hosted="Keeps nothing, by default">On this computer</small>
+          </div>
+          <div class="pv-wire" aria-hidden="true"><i></i></div>
+          <div class="pv-node">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 5l9 5"/><path d="M5 10v8M19 10v8M9.5 18v-4.5h5V18M3 19.5h18"/></svg>
+            <b>Your district</b><small>StudentVUE, where grades come from</small>
+          </div>
+        </div>
+        <p class="pv-cap" data-hosted="The middle step signs in to your district for you and hands your grades back. With “Only on this device”, it writes nothing down.">Gradeline asks your district for your grades and shows them to you. Nothing else is involved.</p>
+        <div class="pv-table" role="table" aria-label="What is kept where">
+          <div class="pv-tr" role="row"><span role="columnheader">Kept</span><span role="columnheader" data-hosted="On the server">Anywhere else</span><span role="columnheader" data-hosted="In your browser">On this computer</span></div>
+          <div class="pv-tr" role="row"><span role="cell">Your login</span><i class="no" role="cell">none</i><i class="yes" role="cell">sealed</i></div>
+          <div class="pv-tr" role="row"><span role="cell">Your grades</span><i class="no" role="cell">none</i><i class="yes" role="cell">yes</i></div>
+          <div class="pv-tr" role="row"><span role="cell">Grade history</span><i class="no" role="cell">none</i><i class="yes" role="cell">yes</i></div>
+        </div>
+        <p class="pv-note" data-hosted="With “Only on this device”, the default. “Check for me” keeps your login and latest grades on the server, encrypted, and says so before you turn it on.">Everything stays on this computer, encrypted with your Windows account.</p>
+      </div>
+      <ul class="pv-facts">
+        <li><b>No ads. No trackers.</b><span>The page loads nothing from any other website. Your browser enforces that; it isn't just a promise.</span></li>
+        <li><b>Your login is sealed.</b><span data-hosted="It's encrypted with AES-256 everywhere it's kept, and anything Gradeline's server stores is encrypted the same way.">It's locked to your Windows account with Windows' own encryption.</span></li>
+        <li><b>Your history is yours.</b><span data-hosted="Every recorded change is kept on your device. Turn on sync and your other devices get it too. Download it or delete it any time.">Every recorded change is kept on your device. Download it or delete it any time.</span></li>
+        <li data-hosted-only><b>Check for me is opt-in.</b><span>You'll see exactly what's stored before you turn it on, and one click deletes it.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ld-sec" id="ld-faq">
+    <div class="ld-head" data-reveal>
+      <p class="ld-num">05</p>
+      <div><h2>Fair <span class="hl">questions.</span></h2></div>
+    </div>
+    <div class="faq" data-reveal>
+      <details><summary>Is this made by StudentVUE?</summary><p>No. Gradeline is an independent app that reads the same grades StudentVUE shows you. It isn't made by or affiliated with Edupoint.</p></details>
+      <details><summary>Will it work for my school?</summary><p>If you sign in to StudentVUE with a username and password, it should. Type your town or ZIP code above to find your district. Schools that sign in only through Google, Microsoft or ClassLink can't use it.</p></details>
+      <details><summary>What happens to my password?</summary><p data-hosted="It's sealed inside your own browser and only opened for the moment Gradeline signs in to your district for you. With “Only on this device”, the server never writes it down.">It stays on this computer, locked to your Windows account, and is only ever sent to your district.</p></details>
+      <details><summary>Can it change my grades?</summary><p>Never. Gradeline only reads them. What-if scores live on your screen and are never sent anywhere.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing, and there are no ads.</p></details>
+      <details><summary>How do I delete my data?</summary><p data-hosted="Settings → Your data. Switching to “Only on this device” or pressing Delete my data erases everything on the server right away. Your grade history can be deleted there too.">Sign out to remove your saved login. Your grade history can be deleted in Settings → Your data.</p></details>
+    </div>
+  </section>
+
+  <section class="ld-cta" data-reveal>
+    <h2>Your grades are <span class="hl">waiting.</span></h2>
+    <p>Sign in with StudentVUE, or look around with sample grades first.</p>
+    <div class="cta-row">
+      <button type="button" class="btn primary tall" data-jump="signin-form">Sign in</button>
+      <button type="button" class="btn ghost tall" data-demo>Try sample grades</button>
+    </div>
+  </section>
+
+  <footer class="land-foot">
+    <p class="site-foot"><a class="gh-link" href="https://github.com/evanwang810/gradeline" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Open source on GitHub</span></a><span>v0.3</span></p>
+    <p>Not made by or affiliated with Edupoint. StudentVUE is a trademark of Edupoint Educational Systems.</p>
+    <p>Town names from <a href="https://www.geonames.org/" rel="noopener noreferrer" target="_blank">GeoNames</a> (CC BY 4.0).</p>
+  </footer>
+</section>
+
+<div id="palette" class="palette" hidden>
+  <div class="pal-box" data-glass="18" role="dialog" aria-modal="true" aria-label="Search assignments and classes">
+    <div class="pal-input"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <input id="q" type="text" placeholder="Search assignments and classes" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" aria-label="Search assignments and classes">
+    </div>
+    <div id="results" class="pal-results" role="listbox"></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Tab</kbd> complete</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</div>
+
+<dialog id="diag">
+  <h2>Something look wrong?</h2>
+  <p class="sub">This is the layout of the data your district sent: field names only, with no grades, names or scores. Share it so Gradeline can be fixed for your district.</p>
+  <textarea id="layout" class="fld" readonly rows="12" spellcheck="false" aria-label="Data layout"></textarea>
+  <div class="row-end"><button id="diag-close" type="button" class="btn ghost">Close</button><button id="diag-copy" type="button" class="btn primary">Copy</button></div>
+</dialog>
+
+<div id="tip" class="tip" hidden></div>
+<script id="boot" type="application/json">__BOOT__</script>
+<script src="/core.js"></script>
+<script src="/charts.js"></script>
+<script src="/glass.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

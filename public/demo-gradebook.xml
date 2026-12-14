@@ -1,0 +1,68 @@
+<Gradebook xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Type="Traditional" ErrorMessage="">
+  <ReportingPeriods>
+    <ReportPeriod Index="0" GradePeriod="Quarter 1" StartDate="8/12/2026" EndDate="10/9/2026" />
+    <ReportPeriod Index="1" GradePeriod="Quarter 2" StartDate="10/19/2026" EndDate="12/18/2026" />
+  </ReportingPeriods>
+  <ReportingPeriod GradePeriod="Quarter 2" StartDate="10/19/2026" EndDate="12/18/2026" />
+  <Courses>
+    <Course Period="1" Title="AP Calculus AB (MA501)" Room="204" Staff="Jordan Rivera">
+      <Marks>
+        <Mark MarkName="Quarter 2" CalculatedScoreString="B" CalculatedScoreRaw="89.2">
+          <GradeCalculationSummary>
+            <AssignmentGradeCalc Type="Tests" Weight="60%" Points="133.00" PointsPossible="150.00" WeightedPct="53.20%" CalculatedMark="B" />
+            <AssignmentGradeCalc Type="Homework" Weight="30%" Points="27.00" PointsPossible="30.00" WeightedPct="27.00%" CalculatedMark="A" />
+            <AssignmentGradeCalc Type="Quizzes" Weight="10%" Points="18.00" PointsPossible="20.00" WeightedPct="9.00%" CalculatedMark="A" />
+            <AssignmentGradeCalc Type="TOTAL" Weight="100%" Points="178.00" PointsPossible="200.00" WeightedPct="89.20%" CalculatedMark="B" />
+          </GradeCalculationSummary>
+          <Assignments>
+            <Assignment GradebookID="1006" Measure="Unit 3 Test" Type="Tests" Date="11/20/2026" DueDate="11/20/2026" Score="Not Graded" ScoreType="Raw Score" Points="100.0000 Points Possible" Notes="" />
+            <Assignment GradebookID="1005" Measure="Unit 2 Test" Type="Tests" Date="11/6/2026" DueDate="11/6/2026" Score="45 out of 50.0000" ScoreType="Raw Score" Points="45.00 / 50.0000" Notes="" />
+            <Assignment GradebookID="1004" Measure="Limits Quiz" Type="Quizzes" Date="11/3/2026" DueDate="11/3/2026" Score="18 out of 20.0000" ScoreType="Raw Score" Points="18.00 / 20.0000" Notes="" />
+            <Assignment GradebookID="1003" Measure="HW 2.3" Type="Homework" Date="10/30/2026" DueDate="10/30/2026" Score="8 out of 10.0000" ScoreType="Raw Score" Points="8.00 / 10.0000" Notes="" />
+            <Assignment GradebookID="1002" Measure="HW 2.2" Type="Homework" Date="10/28/2026" DueDate="10/28/2026" Score="9 out of 10.0000" ScoreType="Raw Score" Points="9.00 / 10.0000" Notes="" />
+            <Assignment GradebookID="1001" Measure="HW 2.1" Type="Homework" Date="10/26/2026" DueDate="10/26/2026" Score="10 out of 10.0000" ScoreType="Raw Score" Points="10.00 / 10.0000" Notes="" />
+            <Assignment GradebookID="1000" Measure="Unit 1 Test" Type="Tests" Date="10/23/2026" DueDate="10/23/2026" Score="88 out of 100.0000" ScoreType="Raw Score" Points="88.00 / 100.0000" Notes="" />
+          </Assignments>
+        </Mark>
+      </Marks>
+    </Course>
+    <Course Period="2" Title="English 10 (EN210)" Room="118" Staff="Sam Okafor">
+      <Marks>
+        <Mark MarkName="Quarter 2" CalculatedScoreString="B" CalculatedScoreRaw="87.78">
+          <GradeCalculationSummary />
+          <Assignments>
+            <Assignment GradebookID="2003" Measure="Essay: Rhetoric &amp;amp; Persuasion" Type="Assignment" Date="11/5/2026" DueDate="11/5/2026" Score="80 out of 100.0000" ScoreType="Raw Score" Points="80.00 / 100.0000" Notes="" />
+            <Assignment GradebookID="2002" Measure="Extra credit: library visit" Type="Assignment" Date="11/2/2026" DueDate="11/2/2026" Score="5 out of 0.0000" ScoreType="Raw Score" Points="5.00 / 0.0000" Notes="Extra credit" />
+            <Assignment GradebookID="2001" Measure="Vocabulary 4" Type="Assignment" Date="10/29/2026" DueDate="10/29/2026" Score="28 out of 30.0000" ScoreType="Raw Score" Points="28.00 / 30.0000" Notes="" />
+            <Assignment GradebookID="2000" Measure="Reading journal" Type="Assignment" Date="10/22/2026" DueDate="10/22/2026" Score="45 out of 50.0000" ScoreType="Raw Score" Points="45.00 / 50.0000" Notes="" />
+          </Assignments>
+        </Mark>
+      </Marks>
+    </Course>
+    <Course Period="3" Title="Chemistry (SC330)" Room="Lab 2" Staff="Priya Nair">
+      <Marks>
+        <Mark MarkName="Quarter 2" CalculatedScoreString="A" CalculatedScoreRaw="95">
+          <GradeCalculationSummary>
+            <AssignmentGradeCalc Type="Labs" Weight="40%" Points="57.00" PointsPossible="60.00" WeightedPct="38.00%" CalculatedMark="A" />
+            <AssignmentGradeCalc Type="Exams" Weight="60%" Points="0.00" PointsPossible="0.00" WeightedPct="0.00%" CalculatedMark="" />
+            <AssignmentGradeCalc Type="TOTAL" Weight="100%" Points="57.00" PointsPossible="60.00" WeightedPct="95.00%" CalculatedMark="A" />
+          </GradeCalculationSummary>
+          <Assignments>
+            <Assignment GradebookID="3003" Measure="Midterm Exam" Type="Exams" Date="11/24/2026" DueDate="11/24/2026" Score="Not Due" ScoreType="Raw Score" Points="80.0000 Points Possible" Notes="" />
+            <Assignment GradebookID="3002" Measure="Safety pre-quiz" Type="Labs" Date="11/4/2026" DueDate="11/4/2026" Score="3 out of 10.0000" ScoreType="Raw Score" Points="3.00 / 10.0000" Notes="(Not For Grading)" />
+            <Assignment GradebookID="3001" Measure="&lt;b&gt;Lab&lt;/b&gt; 2: Acids &amp;amp; Bases &lt;img src=x onerror=alert(1)&gt;" Type="Labs" Date="11/2/2026" DueDate="11/2/2026" Score="19 out of 20.0000" ScoreType="Raw Score" Points="19.00 / 20.0000" Notes="" />
+            <Assignment GradebookID="3000" Measure="Lab 1: Density" Type="Labs" Date="10/26/2026" DueDate="10/26/2026" Score="38 out of 40.0000" ScoreType="Raw Score" Points="38.00 / 40.0000" Notes="" />
+          </Assignments>
+        </Mark>
+      </Marks>
+    </Course>
+    <Course Period="4" Title="Physical Education (PE100)" Room="Gym" Staff="Alex Moreno">
+      <Marks>
+        <Mark MarkName="Quarter 2" CalculatedScoreString="N/A" CalculatedScoreRaw="0">
+          <GradeCalculationSummary />
+          <Assignments />
+        </Mark>
+      </Marks>
+    </Course>
+  </Courses>
+</Gradebook>

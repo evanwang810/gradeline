@@ -1,0 +1,16 @@
+{
+  "name": "gradeline",
+  "version": "0.3.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A fast, private StudentVUE grade viewer: what-if scores with ranges, forecasts, and a record of every grade change.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "dev:fake": "node tools/dev-fake.js",
+    "icons": "node tools/make-icons.js"
+  }
+}

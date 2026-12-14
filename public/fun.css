@@ -1,0 +1,61 @@
+/* Styles for the silly drawer (fun.js): the arcade, wobbly mode and chaos mode. Loaded only when found. */
+
+/* ---------- arcade ---------- */
+.arcade { display: grid; gap: 16px; max-width: 760px; }
+.ar-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ar-pick { display: grid; gap: 3px; padding: 12px 14px; border-radius: var(--r); border: 1px solid var(--border); background: var(--surface); text-align: left; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+.ar-pick:hover { border-color: var(--border-strong); }
+.ar-pick[aria-pressed=true] { border-color: var(--hypo); background: color-mix(in srgb, var(--hypo) 10%, var(--surface)); }
+.ar-pick b { font-size: 14.5px; }
+.ar-pick small { font-size: 12px; color: var(--text-3); }
+.ar-pick span { margin-top: 4px; font: 500 11.5px var(--mono); color: var(--text-2); }
+.ar-stage { display: grid; justify-items: center; gap: 12px; }
+.ar-hud { display: flex; justify-content: space-between; width: min(100%, 480px); font-size: 13px; color: var(--text-3); }
+.ar-hud b { color: var(--text); font-size: 15px; }
+.ar-canvas { width: min(100%, 480px); aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border-strong); background: #0d1016; image-rendering: pixelated; touch-action: none; cursor: crosshair; }
+.ar-canvas:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.ar-hint { max-width: 480px; text-align: center; font-size: 12.5px; color: var(--text-3); }
+.ar-back { font-size: 13px; color: var(--text-2); }
+.ar-back a:hover { color: var(--text); text-decoration: underline; }
+.ar-pad { display: none; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 48px); gap: 6px; touch-action: none; }
+.ar-key { border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface-2); font-size: 16px; color: var(--text-2); }
+.ar-key.up { grid-column: 2; grid-row: 1; }
+.ar-key.left { grid-column: 1; grid-row: 2; }
+.ar-key.down { grid-column: 2; grid-row: 2; }
+.ar-key.right { grid-column: 3; grid-row: 2; }
+@media (pointer: coarse) { .ar-pad { display: grid; } }
+@media (max-width: 560px) { .ar-picks { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- wobbly: everything sways a little, out of step ---------- */
+html.fun-wobble #view, html.fun-wobble .landing { animation: fx-sway 6.5s ease-in-out infinite !important; transform-origin: 50% 12%; }
+html.fun-wobble :is(.card, .kpis, .gb-row, .ritem, .arow, .btn, .chip, .nav-item, .sc, .brand, .kpi, .set-row, .cl-class, .cl-card, .cl-tile, .ar-pick, .land-form, .bx, .vframe, .ld-title, h1) { animation: fx-wob 1.9s ease-in-out infinite alternate !important; }
+html.fun-wobble :is(.card, .gb-row, .ritem, .arow, .btn, .chip, .sc, .kpi, .set-row, .cl-class, .cl-card, .bx):nth-child(2n) { animation-duration: 1.4s !important; animation-direction: alternate-reverse !important; }
+html.fun-wobble :is(.card, .gb-row, .ritem, .arow, .btn, .chip, .sc, .kpi, .set-row, .cl-class, .cl-card, .bx):nth-child(3n) { animation-duration: 2.6s !important; animation-delay: -.7s !important; }
+@keyframes fx-sway {
+  0%, 100% { transform: rotate(-1deg) translate(-6px, 2px); filter: blur(0); }
+  30% { filter: blur(.7px); }
+  50% { transform: rotate(1.1deg) translate(7px, -3px); filter: blur(0); }
+  80% { filter: blur(1px); }
+}
+@keyframes fx-wob {
+  from { transform: rotate(-1.5deg) translate(-2px, 1px) skewX(.9deg); }
+  to { transform: rotate(1.5deg) translate(2px, -1px) skewX(-.9deg); }
+}
+
+/* ---------- chaos: wobbly, plus colors that keep changing (fun.js picks two new hues every 450 ms) ---------- */
+html.fun-chaos { --fx-h: 0; --fx-h2: 140; }
+html.fun-chaos body { background: hsl(var(--fx-h) 96% 30%) !important; transition: background-color .32s linear; }
+html.fun-chaos #wall { display: none !important; }
+html.fun-chaos :is(.card, .kpis, .side, .topbar, .tabbar, .land-form, .bx, .wi, .pal-box, .cl-bar, .cl-card, .cl-week, .set-head, .ar-pick) {
+  background: hsl(var(--fx-h2) 94% 40%) !important; border-color: hsl(var(--fx-h) 100% 62%) !important; transition: background-color .32s linear, border-color .32s linear;
+}
+html.fun-chaos :is(h1, h2, h3, b, .kpi-pct, .gb-pct, .bg-pct, .label, .hl) { color: hsl(calc(var(--fx-h) + 180) 100% 74%) !important; -webkit-text-fill-color: currentColor !important; transition: color .32s linear; }
+html.fun-chaos :is(.btn, .chip, .tag, .gb-letter, .hero-letter, .ri-pct) { background: hsl(calc(var(--fx-h2) + 100) 100% 46%) !important; color: #fff !important; border-color: transparent !important; transition: background-color .32s linear; }
+html.fun-chaos :is(p, small, span, a, td, label) { color: hsl(calc(var(--fx-h2) + 200) 100% 88%); }
+
+.fx-stop { position: fixed; z-index: 3000; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 12px 18px; border-radius: 999px; background: #111; color: #fff; border: 2px solid #fff; font: 700 14px/1 system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+.fx-ask { max-width: 430px; padding: 22px; border-radius: 16px; border: 1px solid var(--border-strong); background: var(--solid); color: var(--text); }
+.fx-ask::backdrop { background: rgba(0, 0, 0, .6); }
+.fx-ask h2 { font-size: 20px; margin-bottom: 10px; }
+.fx-ask p { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.fx-ask p b { color: var(--text); }
