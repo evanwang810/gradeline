@@ -54,6 +54,7 @@ const STATIC = {
   '/icon-512.png': ['icon-512.png', 'image/png'],
   '/icon-maskable-512.png': ['icon-maskable-512.png', 'image/png'],
   '/apple-touch-icon.png': ['apple-touch-icon.png', 'image/png'],
+  '/og.png': ['og.png', 'image/png'],
   '/badge-96.png': ['badge-96.png', 'image/png'],
   '/demo-gradebook.json': ['demo-gradebook.json', 'application/json; charset=utf-8'],
   '/demo-gradebook.xml': ['demo-gradebook.xml', 'application/xml; charset=utf-8'],
@@ -559,7 +560,8 @@ function createApp(options = {}) {
         if (pathname === '/') {
           // The grades ride along inside the page itself, so the first paint already has them.
           await Promise.race([ready, sleep(1500)]);
-          body = body.replace('__APP_TOKEN__', token).replace('__BOOT__', () => jsonForHtml({ ...view(-1), keep: keepFor(acctOf(session)) }));
+          body = body.replace('__APP_TOKEN__', token).replace('__BOOT__', () => jsonForHtml({ ...view(-1), keep: keepFor(acctOf(session)) }))
+            .replace(/__ORIGIN__/g, `http://${/^(127\.0\.0\.1|localhost)(:\d{1,5})?$/.test(req.headers.host || '') ? req.headers.host : '127.0.0.1'}`);
         }
         return send(res, 200, entry[1], body);
       }

@@ -34,7 +34,7 @@
     if (made.size > 60) made.delete(made.keys().next().value);
     // A big panel's map is drawn smaller and stretched by the filter: the bend is smooth, so nothing is lost.
     const area = w * h;
-    const url = drawMap(w, h, radius, bezel, area > 2400000 ? 0.25 : area > 500000 ? 0.5 : 1);
+    const url = drawMap(w, h, radius, bezel, area > 4000000 ? 0.5 : 1);
     made.set(key, url);
     return url;
   }
@@ -135,7 +135,7 @@
     filter.append(
       image,
       el('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: reach * 2, xChannelSelector: 'R', yChannelSelector: 'G', result: 'bent' }),
-      el('feGaussianBlur', { in: 'bent', stdDeviation: Number(node.dataset.glassBlur) || 4, result: 'soft' }),
+      el('feGaussianBlur', { in: 'bent', stdDeviation: Number(node.dataset.glassBlur) || 2.5, result: 'soft' }),
       el('feColorMatrix', { in: 'soft', type: 'saturate', values: 1.5 }));
     if (lens) lens.filter.replaceWith(filter); else ensureDefs().append(filter);
     lenses.set(node, { key, filter, id });
@@ -152,7 +152,7 @@
     const nodes = on ? [...doc.querySelectorAll('[data-glass]')] : [];
     if (on) {
       let area = 0;
-      for (const node of doc.querySelectorAll('#view .card, #view .kpis, #signin .land-form, #signin .wi, #signin .sp-win, #signin .bx, #signin .pv-map')) {
+      for (const node of doc.querySelectorAll('#app .side, #view .card, #view .kpis, #signin .land-form, #signin .wi, #signin .sp-win, #signin .bx, #signin .pv-map')) {
         const box = node.getBoundingClientRect();
         if (box.width < 24 || box.height < 24) continue; // not on this page
         area += box.width * box.height;

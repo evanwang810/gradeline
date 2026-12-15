@@ -702,14 +702,16 @@ dialog .sub { margin: 6px 0 14px; font-size: 13px; }
 .landing { position: relative; isolation: isolate; min-height: 100vh; display: flex; flex-direction: column; padding: 0 48px; background: var(--bg); overflow-x: clip; }
 .landing > * { width: 100%; max-width: 1180px; margin-inline: auto; }
 .ld-bg {
-  position: absolute; z-index: -1; top: 0; left: 0; right: 0; width: auto; max-width: none; height: 1400px; margin: 0; pointer-events: none;
+  position: absolute; z-index: -1; top: 0; left: 0; right: 0; width: auto; max-width: none; height: 1500px; margin: 0; pointer-events: none;
   background:
-    radial-gradient(760px 460px at 26% 24%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
-    radial-gradient(640px 420px at 82% 8%, color-mix(in srgb, var(--hypo) 9%, transparent), transparent 70%),
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 40px 40px;
-  -webkit-mask-image: linear-gradient(#000 20%, transparent 88%);
-  mask-image: linear-gradient(#000 20%, transparent 88%);
+    radial-gradient(820px 520px at 14% 16%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 68%),
+    radial-gradient(720px 520px at 92% 4%, color-mix(in srgb, #8b5cf6 20%, transparent), transparent 70%),
+    radial-gradient(760px 520px at 66% 58%, color-mix(in srgb, var(--hypo) 13%, transparent), transparent 72%),
+    radial-gradient(520px 380px at 38% 74%, color-mix(in srgb, #f0a73a 9%, transparent), transparent 72%),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 44px;
+  -webkit-mask-image: linear-gradient(#000 30%, transparent 92%);
+  mask-image: linear-gradient(#000 30%, transparent 92%);
 }
 .land-top { position: sticky; top: 0; z-index: 20; max-width: none; width: auto; margin: 0 -48px; display: flex; align-items: center; justify-content: space-between; padding: 14px 48px; border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent); background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
 .land-top .brand { padding: 0; }
@@ -748,6 +750,12 @@ dialog .sub { margin: 6px 0 14px; font-size: 13px; }
 .vf-media { position: relative; aspect-ratio: 16 / 10; background: #0e0f11; }
 .ld-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .vf-small { border-radius: 12px; }
+/* in the Glass style the recordings sit in a pane of glass, like a device */
+:root[data-look="glass"] .vframe { padding: 7px; border: 0; border-radius: 22px; background: var(--glass-fill-lens); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 1px 0 rgba(255, 255, 255, .16), 0 60px 120px -60px rgba(0, 0, 0, .9); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+:root[data-look="glass"] .vframe > :first-child { border-radius: 15px 15px 0 0; }
+:root[data-look="glass"] .vframe > :last-child { overflow: hidden; border-radius: 0 0 15px 15px; }
+:root[data-look="glass"] .vframe > :only-child { border-radius: 15px; }
+:root[data-look="glass"] .vf-small { border-radius: 18px; }
 
 .ld-shot { position: relative; padding: 4px 0 120px; perspective: 1800px; }
 .ld-shot::before { content: ""; position: absolute; z-index: -1; left: 6%; right: 6%; top: 4%; height: 76%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 20%, transparent), transparent); filter: blur(36px); }
@@ -951,8 +959,8 @@ dialog .sub { margin: 6px 0 14px; font-size: 13px; }
 
 /* the logo as a big pane of glass, fading into the page behind the headline */
 .ld-ghost { position: absolute; top: 36px; left: max(-150px, calc(50% - 790px)); width: 640px; height: 640px; color: var(--text); transform: rotate(-9deg); filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .28)); }
-.ld-ghost .gh-glyph { fill: none; stroke: currentColor; stroke-opacity: .075; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.ld-ghost .gh-shine { fill: none; stroke: currentColor; stroke-opacity: .11; stroke-width: .5; stroke-linecap: round; stroke-linejoin: round; }
+.ld-ghost .gh-glyph { fill: none; stroke: currentColor; stroke-opacity: .13; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.ld-ghost .gh-shine { fill: none; stroke: currentColor; stroke-opacity: .2; stroke-width: .5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* built to be fast: a small window that replays a page load, over and over */
 .sp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 44px; align-items: center; }
@@ -1088,8 +1096,8 @@ dialog .sub { margin: 6px 0 14px; font-size: 13px; }
 :root[data-look="glass"] .pv-facts li { box-shadow: var(--ctl-rim); border-color: transparent; }
 
 /* the sidebar floats as its own rounded panel (it can scroll, so its rim is drawn on the box itself) */
-:root[data-look="glass"] .side { top: 0; height: 100vh; margin: 0; border: 0; border-radius: 0; background-color: var(--glass-fill-lens); box-shadow: inset -1px 0 0 rgba(255, 255, 255, .07); }
-:root[data-look="glass"][data-theme="light"] .side { box-shadow: inset -1px 0 0 rgba(20, 24, 40, .08); }
+:root[data-look="glass"] .side { top: 10px; height: calc(100vh - 20px); margin: 10px 0 10px 10px; border: 0; border-radius: 20px; background-color: var(--glass-fill-lens); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), inset 0 1px 0 rgba(255, 255, 255, .1), var(--glass-drop); }
+:root[data-look="glass"][data-theme="light"] .side { box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .06), inset 0 1px 0 rgba(255, 255, 255, .8), var(--glass-drop); }
 
 /* the glass itself */
 :root[data-look="glass"] [data-glass] {
@@ -1104,7 +1112,7 @@ dialog .sub { margin: 6px 0 14px; font-size: 13px; }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-:root[data-look="glass"] .topbar { top: 12px; height: 52px; margin: 12px 40px 0; padding: 0 9px 0 22px; border-radius: 999px; }
+:root[data-look="glass"] .topbar { top: 10px; height: 52px; margin: 10px 10px 0 16px; padding: 0 9px 0 22px; border-radius: 999px; }
 :root[data-look="glass"] .land-nav .btn { height: 34px; padding: 0 16px; border-radius: 999px; }
 :root[data-look="glass"] .topbar .jump { background: color-mix(in srgb, var(--text) 6%, transparent); border-color: transparent; }
 :root[data-look="glass"] #view { padding-top: 24px; }
@@ -1136,7 +1144,7 @@ dialog .sub { margin: 6px 0 14px; font-size: 13px; }
 :root[data-look="glass"] :is(.land-form, .bx, .wi, .pv-map, .faq details, .st-wrap) { border-radius: 24px; }
 :root[data-look="glass"] :is(.me-menu, .tip, .combo-list, .fx-ask) { background: var(--glass-fill); border-color: transparent; box-shadow: var(--ctl-rim), var(--glass-drop); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
 @media (max-width: 900px) {
-  :root[data-look="glass"] .side { border-radius: 0; }
+  :root[data-look="glass"] .side { border-radius: 0 22px 22px 0; }
 }
 @media (prefers-reduced-transparency: reduce) {
   :root[data-look="glass"] [data-glass] { background: var(--solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -1164,47 +1172,23 @@ dialog .sub { margin: 6px 0 14px; font-size: 13px; }
 :root:is([data-look="flat"], [data-look="fast"]) .card :is(.seg button[aria-pressed=true], .seg-pill) { background: var(--surface); }
 :root:is([data-look="flat"], [data-look="fast"]) .card .chip.on, :root:is([data-look="flat"], [data-look="fast"]) .card .chip.on:hover { background: var(--text); color: var(--bg); }
 
-/* Flat itself: borderless panels lifted by a soft shadow, a sidebar set apart by its shade instead of
-   a line, a quiet top bar, and a mark of color on the page you are on. */
-:root[data-look="flat"] { --r: 12px; --side: #0e0f12; }
-:root[data-look="flat"][data-theme="light"] { --bg: #f4f4f2; --side: #ebebe8; --surface-2: #f1f1ee; }
-:root[data-look="flat"] :is(.card, .kpis) { border-color: transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 14px 34px -26px rgba(0, 0, 0, .9); }
-:root[data-look="flat"][data-theme="light"] :is(.card, .kpis) { box-shadow: 0 1px 2px rgba(20, 24, 40, .05), 0 10px 28px -20px rgba(20, 24, 40, .18); }
-:root[data-look="flat"] .side { border-right-color: transparent; }
-:root[data-look="flat"] .topbar { border-bottom-color: transparent; background: color-mix(in srgb, var(--bg) 86%, transparent); }
+/* Flat: the same layout, corners and type as Glass (a floating sidebar and top bar), built from
+   solid surfaces instead of glass. */
+:root[data-look="flat"] { --r: 18px; --r-s: 12px; --r-xs: 8px; }
+:root[data-look="flat"][data-theme="light"] { --bg: #f3f3f1; --border: #e4e4e0; }
+:root[data-look="flat"] :is(.card, .kpis) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03), 0 12px 30px -24px rgba(0, 0, 0, .8); }
+:root[data-look="flat"][data-theme="light"] :is(.card, .kpis) { box-shadow: 0 1px 2px rgba(20, 24, 40, .04), 0 8px 24px -18px rgba(20, 24, 40, .14); }
+:root[data-look="flat"] :is(.btn, .seg, .seg button, .seg-pill) { border-radius: 999px; }
+:root[data-look="flat"] .gb { padding: 8px; }
+:root[data-look="flat"] .gb-row { border-radius: 12px; }
 :root[data-look="flat"] :is(.nav-item, .sc).on { background: var(--surface-2); color: var(--text); }
-:root[data-look="flat"][data-theme="light"] :is(.nav-item, .sc).on { background: var(--surface); }
-:root[data-look="flat"] .kpi { border-left-color: color-mix(in srgb, var(--text) 6%, transparent); }
-:root[data-look="flat"] .gb-row + .gb-row::before { background: color-mix(in srgb, var(--text) 6%, transparent); }
-
-/* Flat's type: calmer. Section names in ordinary sentence case instead of tiny capitals, medium weights
-   instead of bold, a little more room, and no small note under every big number. */
-:root[data-look="flat"] body { font-size: 14.5px; }
-:root[data-look="flat"] :is(h1, h2, h3) { font-weight: 600; letter-spacing: -.012em; }
-:root[data-look="flat"] .label { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-2); }
-:root[data-look="flat"] :is(.card-head, .gb-h1, .list-head) .label { font-size: 15px; font-weight: 600; color: var(--text); }
-:root[data-look="flat"] .gb-col.label { font-size: 12.5px; color: var(--text-3); }
-:root[data-look="flat"] .home-date { display: none; }
-:root[data-look="flat"] .page-head { margin-bottom: 24px; }
-:root[data-look="flat"] .page-head h1 { font-size: 28px; }
-:root[data-look="flat"] .page-head .sub { font-size: 14px; }
-:root[data-look="flat"] .card { padding: 20px 22px; }
-:root[data-look="flat"] .card.gb { padding: 10px; }
-:root[data-look="flat"] .card.list-card { padding: 14px; }
-:root[data-look="flat"] .card-head { margin-bottom: 14px; }
-:root[data-look="flat"] .kpi { gap: 8px; padding: 22px 24px; }
-:root[data-look="flat"] .kpi small { display: none; }
-:root[data-look="flat"] .kpi-pct { font-size: 40px; font-weight: 600; letter-spacing: -.03em; }
-:root[data-look="flat"] .kpi-v { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
-:root[data-look="flat"] .gb-title b { font-size: 15px; font-weight: 500; }
-:root[data-look="flat"] .gb-name small { font-size: 13px; }
-:root[data-look="flat"] .gb-pct { font-weight: 600; }
-:root[data-look="flat"] .ri-name { font-size: 14px; font-weight: 500; }
-:root[data-look="flat"] .ri-meta { font-size: 12.5px; }
-:root[data-look="flat"] .brand { font-weight: 600; }
-:root[data-look="flat"] .nav-item { height: 38px; gap: 12px; font-size: 14.5px; }
-:root[data-look="flat"] .sc { height: 36px; font-size: 14px; }
-:root[data-look="flat"] .side-label { padding: 14px 10px 6px; }
+:root[data-look="flat"] .kpi { border-left-color: color-mix(in srgb, var(--text) 7%, transparent); }
+@media (min-width: 901px) {
+  :root[data-look="flat"] .side { top: 10px; height: calc(100vh - 20px); margin: 10px 0 10px 10px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: 0 12px 30px -24px rgba(0, 0, 0, .8); }
+  :root[data-look="flat"][data-theme="light"] .side { box-shadow: 0 1px 2px rgba(20, 24, 40, .04); }
+  :root[data-look="flat"] .topbar { top: 10px; height: 52px; margin: 10px 10px 0 16px; padding: 0 9px 0 22px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--surface) 92%, transparent); }
+  :root[data-look="flat"] #view { padding-top: 24px; }
+}
 
 /* ---------- 13b. performance ---------- */
 /* The Performance style: the same clean look with everything heavy taken out. No shadows, blur,
